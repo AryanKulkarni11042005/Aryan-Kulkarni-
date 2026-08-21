@@ -20,10 +20,16 @@ export function Section({
   className = "",
 }: SectionProps) {
   return (
-    <section className={`px-6 md:px-12 lg:px-20 ${className}`}>
+    // The anchor lives on the <section> itself so nav jumps land on the
+    // section's top edge. scroll-mt offsets the fixed navbar; the vertical
+    // rhythm comes from padding-bottom plus the next section's border rule,
+    // so a jump never leaves a dead gap above the heading.
+    <section
+      id={id}
+      className={`scroll-mt-20 px-6 md:scroll-mt-24 md:px-12 lg:px-20 ${className}`}
+    >
       <div className="mx-auto max-w-6xl">
         <motion.header
-          id={id}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -39,7 +45,7 @@ export function Section({
             </span>
           </div>
           {title && (
-            <h2 className="font-display mt-10 text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] tracking-tight">
+            <h2 className="font-display mt-8 text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] tracking-tight">
               {title}
             </h2>
           )}

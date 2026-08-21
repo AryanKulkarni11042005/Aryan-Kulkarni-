@@ -10,14 +10,14 @@ export function Learning({ profile }: { profile: Profile }) {
       index="04"
       label="Notebook"
       title="Currently learning"
-      className="py-28 md:py-40"
+      className="pt-16 pb-28 md:pt-20 md:pb-40"
     >
       <motion.ol
         initial="hidden"
         whileInView="visible"
         viewport={viewport}
         variants={stagger}
-        className="mt-16 grid md:mt-24 md:grid-cols-2 md:gap-x-20"
+        className="mt-12 grid md:mt-16 md:grid-cols-2 md:gap-x-20"
       >
         {profile.learning.map((item, i) => (
           <motion.li

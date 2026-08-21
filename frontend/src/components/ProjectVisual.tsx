@@ -77,48 +77,9 @@ function EvidencePipeline() {
   );
 }
 
-/** Curely — minimal clinical interface wireframe. */
-function ClinicalInterface() {
-  return (
-    <svg viewBox="0 0 560 340" fill="none" className="h-full w-full" aria-hidden>
-      <text x="48" y="44" fill={MUTED} fontSize="10" fontFamily="JetBrains Mono, monospace" letterSpacing="2">
-        PATIENT ↔ DOCTOR WORKFLOWS
-      </text>
-      {/* sidebar */}
-      <rect x="48" y="72" width="110" height="216" stroke={FAINT} strokeWidth="1" />
-      {[100, 128, 156, 184].map((y, i) => (
-        <line key={y} x1="66" x2="140" y1={y} y2={y} stroke={i === 0 ? ACCENT : MUTED} strokeWidth={i === 0 ? 2 : 1} opacity={i === 0 ? 1 : 0.5} />
-      ))}
-      {/* appointment cards */}
-      {[0, 1].map((i) => (
-        <g key={i}>
-          <rect x={186 + i * 172} y="72" width="152" height="96" stroke={MUTED} strokeWidth="1" />
-          <circle cx={210 + i * 172} cy="100" r="10" stroke={MUTED} strokeWidth="1" />
-          <line x1={230 + i * 172} x2={314 + i * 172} y1="96" y2="96" stroke={MUTED} strokeWidth="3" opacity="0.6" />
-          <line x1={230 + i * 172} x2={290 + i * 172} y1="108" y2="108" stroke={FAINT} strokeWidth="3" />
-          <line x1={202 + i * 172} x2={314 + i * 172} y1="140" y2="140" stroke={FAINT} strokeWidth="6" />
-        </g>
-      ))}
-      {/* records table */}
-      <rect x="186" y="192" width="326" height="96" stroke={FAINT} strokeWidth="1" />
-      {[216, 240, 264].map((y, i) => (
-        <g key={y}>
-          <line x1="202" x2="360" y1={y} y2={y} stroke={MUTED} strokeWidth="3" opacity="0.45" />
-          <line x1="392" x2="440" y1={y} y2={y} stroke={i === 1 ? ACCENT : FAINT} strokeWidth="3" />
-        </g>
-      ))}
-      <text x="452" y="112" fill={ACCENT} fontSize="10" fontFamily="JetBrains Mono, monospace" />
-      <text x="48" y="316" fill={MUTED} fontSize="10" fontFamily="JetBrains Mono, monospace">
-        appointments · records · access control
-      </text>
-    </svg>
-  );
-}
-
 const VISUALS: Record<string, () => JSX.Element> = {
   "01": ForecastChart,
   "02": EvidencePipeline,
-  "03": ClinicalInterface,
 };
 
 export function ProjectVisual({ index, title }: { index: string; title: string }) {
@@ -127,7 +88,7 @@ export function ProjectVisual({ index, title }: { index: string; title: string }
     <figure className="group relative overflow-hidden border border-line bg-surface">
       <div className="flex items-center justify-between border-b border-line px-5 py-3">
         <span className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
-          {title} — case study
+          {title} — schematic
         </span>
         <span className="font-mono text-[10px] text-muted/60">{index}</span>
       </div>

@@ -94,8 +94,8 @@ export function Hero({ profile }: { profile: Profile }) {
               </span>
             </a>
             <a
-              href="/resume.pdf"
-              download="Aryan_Kulkarni_Resume.pdf"
+              href="/Aryan_Kulkarni_CV.pdf"
+              download="Aryan_Kulkarni_CV.pdf"
               className="inline-flex items-center gap-3 border border-line px-7 py-3.5 text-sm font-medium text-ink transition-colors duration-300 hover:border-muted"
             >
               Download Resume

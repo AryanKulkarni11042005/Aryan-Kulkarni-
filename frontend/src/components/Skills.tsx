@@ -12,14 +12,14 @@ export function Skills({ profile }: { profile: Profile }) {
       index="05"
       label="Capabilities"
       title="What I work with"
-      className="py-28 md:py-40"
+      className="pt-16 pb-28 md:pt-20 md:pb-40"
     >
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={viewport}
         variants={stagger}
-        className="mt-16 grid gap-x-12 gap-y-16 sm:grid-cols-2 md:mt-24 lg:grid-cols-3"
+        className="mt-12 grid gap-x-12 gap-y-14 sm:grid-cols-2 md:mt-16 lg:grid-cols-3"
       >
         {categories.map(([category, items], i) => (
           <motion.div key={category} variants={fadeUp} className="border-t border-line pt-6">

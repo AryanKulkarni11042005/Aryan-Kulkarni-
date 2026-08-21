@@ -10,9 +10,9 @@ export function Experience({ profile }: { profile: Profile }) {
       index="02"
       label="Experience"
       title="Where I've worked"
-      className="py-28 md:py-40"
+      className="pt-16 pb-28 md:pt-20 md:pb-40"
     >
-      <div className="mt-20 md:mt-28">
+      <div className="mt-12 md:mt-16">
         {profile.experience.map((job, i) => (
           <motion.article
             key={job.company}
