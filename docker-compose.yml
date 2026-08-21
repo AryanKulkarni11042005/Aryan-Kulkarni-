@@ -3,7 +3,6 @@ services:
     build:
       context: .
       dockerfile: docker/backend.Dockerfile
-    image: portfolio-backend:latest
     restart: unless-stopped
     expose:
       - "4000"
@@ -14,7 +13,6 @@ services:
     build:
       context: .
       dockerfile: docker/frontend.Dockerfile
-    image: portfolio-frontend:latest
     restart: unless-stopped
     expose:
       - "80"
@@ -27,7 +25,6 @@ services:
     build:
       context: .
       dockerfile: docker/nginx.Dockerfile
-    image: portfolio-nginx:latest
     restart: unless-stopped
     ports:
       - "80:80"

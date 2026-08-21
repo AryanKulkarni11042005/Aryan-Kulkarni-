@@ -42,18 +42,32 @@ cd backend && npm install && npm run dev
 cd frontend && npm install && npm run dev
 ```
 
-## Deployment (GitHub Actions)
+## Deployment
 
-Every push to `main` runs typecheck + build, boots the API and smoke-tests
-`/api/profile`, and builds all Docker images. To enable automatic deploys,
-add these repository secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_KEY`
-(an SSH private key). The workflow then pulls and rebuilds on the server
-with `docker compose up -d --build`.
+The live site is hosted on **Render**, which builds the Docker image directly
+from the connected branch on push. GitHub Actions does **not** publish the
+site — it only validates that the build, typecheck, API smoke test, and Docker
+images all succeed.
 
-## Things to personalize
+If a push looks like it did not take effect:
 
-- `frontend/public/resume.pdf` — replace the placeholder with your real resume.
-- GitHub / LinkedIn URLs — set them in `frontend/src/data/profile.ts` **and**
-  `backend/src/data/profile.js` (currently guessed usernames).
-- Project visuals — `frontend/src/components/ProjectVisual.tsx` renders
-  hand-drawn SVG diagrams; swap in real screenshots when available.
+1. Confirm the Render service is set to auto-deploy from `main`.
+2. In the Render dashboard, use **Clear build cache & deploy** — Render can
+   otherwise reuse a cached image layer and keep serving an older JS bundle
+   even though newly added static files (images, PDFs) appear updated.
+3. Verify by comparing the asset hash in the page source against a local
+   `npm run build --prefix frontend`; they should match.
+
+Note: the compose file intentionally does not pin `image: ...:latest` tags,
+since a fixed tag encourages hosts to reuse a stale image instead of
+rebuilding from source.
+
+## Data
+
+Portfolio content lives in two files that must stay in sync:
+
+- `frontend/src/data/profile.ts` — bundled snapshot, renders instantly
+- `backend/src/data/profile.js` — served from `GET /api/profile`, wins at runtime
+
+The frontend renders the bundled copy first, then refreshes from the API, so
+the site still works when the backend is unreachable.
