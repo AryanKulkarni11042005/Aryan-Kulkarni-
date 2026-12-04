@@ -16,7 +16,7 @@ export const profile = {
       company: "Vest-Fundora",
       role: "Software Engineer",
       summary:
-        "Founding engineer on Fundora's platform, owning relational data modelling and backend services across the startup, investor, and onboarding modules.",
+        "Software engineer on Fundora's platform, owning relational data modelling and backend services across the startup, investor, and onboarding modules.",
       details: [
         "Design and maintain PostgreSQL schemas, writing and optimising SQL across authentication, verification, and profile workflows.",
         "Built the Pitch Deck Analyzer and AI Fundraising Coach — two AI tools integrating LLM workflows and data pipelines for automated pitch feedback and fundraising guidance.",
