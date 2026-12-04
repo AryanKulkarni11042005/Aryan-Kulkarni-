@@ -13,7 +13,17 @@ export function useProfile(): Profile {
     fetch("/api/profile", { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data && typeof data.name === "string") setProfile(data);
+        // Only accept a payload in the current shape, so a stale API can't
+        // replace fresh bundled content with an older schema.
+        if (
+          data &&
+          typeof data.name === "string" &&
+          Array.isArray(data.skills) &&
+          Array.isArray(data.projects) &&
+          data.projects.every((p: { bullets?: unknown }) => Array.isArray(p.bullets))
+        ) {
+          setProfile(data);
+        }
       })
       .catch(() => {
         /* offline or static preview — bundled data is already rendered */

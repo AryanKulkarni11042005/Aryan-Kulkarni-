@@ -4,8 +4,6 @@ import { Section } from "./Section";
 import type { Profile } from "../data/profile";
 
 export function Skills({ profile }: { profile: Profile }) {
-  const categories = Object.entries(profile.skills);
-
   return (
     <Section
       id="skills"
@@ -14,34 +12,26 @@ export function Skills({ profile }: { profile: Profile }) {
       title="What I work with"
       className="pt-16 pb-28 md:pt-20 md:pb-40"
     >
-      <motion.div
+      <motion.ol
         initial="hidden"
         whileInView="visible"
         viewport={viewport}
         variants={stagger}
-        className="mt-12 grid gap-x-12 gap-y-14 sm:grid-cols-2 md:mt-16 lg:grid-cols-3"
+        className="mt-12 grid sm:grid-cols-2 md:mt-16 md:gap-x-20 lg:grid-cols-3"
       >
-        {categories.map(([category, items], i) => (
-          <motion.div key={category} variants={fadeUp} className="border-t border-line pt-6">
-            <div className="flex items-baseline justify-between">
-              <h3 className="eyebrow text-ink">{category}</h3>
-              <span className="font-mono text-[10px] text-muted/50">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
-            <ul className="mt-6 space-y-3">
-              {items.map((item) => (
-                <li
-                  key={item}
-                  className="text-lg font-light tracking-tight text-muted transition-colors duration-300 hover:text-ink"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+        {profile.skills.map((skill, i) => (
+          <motion.li
+            key={skill}
+            variants={fadeUp}
+            className="group flex items-baseline gap-6 border-t border-line py-7"
+          >
+            <span className="font-mono text-xs text-muted/60">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-display text-3xl tracking-tight transition-colors duration-500 group-hover:text-accent md:text-4xl">
+              {skill}
+            </span>
+          </motion.li>
         ))}
-      </motion.div>
+      </motion.ol>
     </Section>
   );
 }

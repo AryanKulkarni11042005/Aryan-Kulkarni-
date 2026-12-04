@@ -1,14 +1,14 @@
 export const profile = {
   name: "Aryan Kulkarni",
-  roles: ["Backend Engineer", "AI Builder", "Cloud & DevOps Learner"],
+  roles: ["AI Engineer", "ML from scratch"],
   location: "Mumbai, India",
   coordinates: "19.0760° N, 72.8777° E",
   tagline:
-    "Building intelligent systems, scalable backends, and cloud-native applications.",
+    "Building AI systems from first principles, from transformers and autograd engines to production ML pipelines.",
   bio: [
     "I'm a Computer Engineering student who enjoys building systems.",
     "From backend APIs and databases to machine learning models and cloud deployments, I enjoy understanding how things work under the hood.",
-    "Currently focused on backend engineering, AI systems, Docker, cloud infrastructure, and scalable architecture.",
+    "Currently focused on AI engineering: training models from scratch, making inference faster and smaller, and shipping ML systems to production.",
   ],
   experience: [
     {
@@ -38,126 +38,166 @@ export const profile = {
   ],
   projects: [
     {
-      index: "01",
-      title: "TradeCast",
-      subtitle: "Macro-economic trade forecasting AI",
-      description:
-        "An end-to-end platform that forecasts India's next-month trade deficit from monthly macroeconomic and trade data spanning 2011–2025. A CatBoost regressor — selected over Linear Regression, Random Forest, and XGBoost — drives forecasting, scenario simulation, and model explainability behind a single-page analytics interface.",
-      highlights: [
-        "Engineered lag, rolling-average, and macro-interaction features (usd_oil_interaction) plus regime flags for COVID-19 and geopolitical shocks to capture non-linear macro dynamics.",
-        "Interactive simulator recomputes the deficit live as oil price, USD/INR, and country-level import assumptions are adjusted.",
-        "Explainability view surfaces the feature contributions behind each prediction, backed by a full historical data explorer.",
-        "Live market integration pulls real-time USD/INR and Brent crude prices via yfinance; backend deployed on a Google Cloud Compute Engine VM.",
+      slug: "tinygpt",
+      title: "TinyGPT",
+      subtitle: "GPT from scratch + inference optimization",
+      tagline:
+        "A 12.3M-parameter decoder-only transformer written from scratch in PyTorch, trained on TinyStories, then made faster and smaller.",
+      bullets: [
+        "6 layers, 6 heads, d_model 384, context 256, custom byte-level BPE tokenizer (vocab 4096); trained ~200M tokens on an RTX 3050 4GB laptop GPU in ~2.5 h. Val loss 1.59, perplexity ~4.9.",
+        "KV cache: ~3.1× faster generation on CPU (42 → 130 tok/s), ~1.2× on GPU.",
+        "Per-channel INT8 weight quantization: weights 49 MB → 17.5 MB (2.8× smaller), perplexity unchanged (5.062 → 5.063), 99.4% top-1 token agreement with FP32.",
       ],
-      metric: { value: "1.79B", label: "RMSE" },
-      metrics: [
-        { value: "1.79B", label: "CatBoost RMSE" },
-        { value: "2011–2025", label: "Training window" },
-        { value: "4 models", label: "Benchmarked" },
-      ],
-      stack: [
-        "FastAPI",
-        "CatBoost",
-        "React 19",
-        "Vite",
-        "Tailwind v4",
-        "Recharts",
-        "Zustand",
-        "Pandas",
-        "yfinance",
-        "GCP",
-      ],
+      stack: ["PyTorch", "Transformers (from scratch)", "BPE", "KV Cache", "INT8 Quantization"],
+      status: "Complete",
       links: [
-        { label: "Live site", href: "https://trade-forecasting-ml-model.vercel.app" },
-        {
-          label: "Source",
-          href: "https://github.com/AryanKulkarni11042005/Trade-Forecasting-ML-Model",
-        },
+        { kind: "github", label: "GitHub", href: "https://github.com/AryanKulkarni11042005/TinyGPT" },
       ],
-      note: "The Vercel frontend is live; the FastAPI backend runs on a GCP Compute Engine VM that is currently powered down to save cost, so live predictions may not load.",
-      shots: [
-        {
-          src: "/projects/tradecast/dashboard.jpeg",
-          alt: "TradeCast dashboard showing current and predicted trade deficit, an actual vs predicted time series, and live market rates",
-          caption: "Intelligence overview — forecast, risk level, and live market feeds",
-        },
-        {
-          src: "/projects/tradecast/simulator.jpeg",
-          alt: "TradeCast scenario simulator with variable controls for oil price and USD/INR beside a six-month temporal impact projection",
-          caption: "Scenario simulator — six-month impact projection",
-        },
-        {
-          src: "/projects/tradecast/about.jpeg",
-          alt: "TradeCast about page describing the inspiration and the intelligence engine behind the project",
-          caption: "About — the thinking behind the build",
-        },
-      ],
+      visual: "token-stream",
+      featured: true,
     },
     {
-      index: "02",
-      title: "Hallucination Detection",
-      subtitle: "Evidence-grounded hallucination detection in LLMs",
-      status: "In progress — final year project",
-      description:
-        "A trustworthy AI system that extracts factual claims, retrieves supporting evidence, and assigns confidence scores to LLM outputs. Focused on reducing hallucinations through evidence-grounded validation.",
-      metric: { value: "Claim → Evidence", label: "Validation pipeline" },
-      stack: ["Python", "LLMs", "Retrieval", "NLP"],
+      slug: "energy-demand-forecasting",
+      title: "Energy Demand Forecasting",
+      subtitle: "Production MLOps pipeline",
+      tagline:
+        "Next-day electricity demand forecasting for 52 US balancing authorities from EIA API v2 data, with a full 13-phase MLOps lifecycle.",
+      bullets: [
+        "Per-tier LightGBM models (Large/Medium/Small regions) beat the EIA's own day-ahead forecast overall: WMAPE 3.87% vs 4.52%, SMAPE 4.60% vs 7.78%, R² 0.997.",
+        "Beats the naive persistence baseline in 44 of 52 regions; automatic fallback to naive for anomalous regions.",
+        "Optuna HPO with walk-forward time-series CV, MLflow tracking + model registry (champion/candidate aliases), Airflow orchestration, FastAPI serving + dashboard, drift monitoring, 105 offline tests.",
+      ],
+      stack: ["Python", "LightGBM", "Optuna", "MLflow", "Airflow", "FastAPI", "Docker"],
+      status: "Complete",
+      links: [
+        {
+          kind: "github",
+          label: "GitHub",
+          href: "https://github.com/AryanKulkarni11042005/Energy-Demand-Forecasting-Scalable-ML",
+        },
+        {
+          kind: "live",
+          label: "Live demo",
+          href: "https://energy-demand-forecasting-scalable-ml.onrender.com",
+        },
+      ],
+      visual: "forecast-line",
+      featured: true,
     },
     {
-      index: "03",
+      slug: "resumedb",
       title: "ResumeDB",
-      subtitle: "Semantic resume search from the command line",
-      description:
-        "A C++17 CLI for placement season. Insert a PDF and it extracts the text, generates a semantic embedding via Hugging Face's Inference API, and stores the file alongside structured metadata — company, role, version, status. Search then works by meaning rather than filename.",
-      highlights: [
-        "Hand-built in-memory VectorStore with efficient insert and cosine-similarity search, persisted to disk so the index survives between runs.",
-        "Embeddings generated over HTTP through libcurl against the Hugging Face Inference API, parsed with nlohmann-json.",
-        "PDF text extraction shells out to Poppler's pdftotext, keeping the ingest pipeline dependency-light.",
-        "Structured metadata search runs alongside semantic search, so a query can be narrowed by company, role, or version.",
+      subtitle: "Offline semantic resume search (desktop app in Rust)",
+      tagline:
+        "A free cross-platform desktop app (macOS, Windows, Linux) that stores resumes with metadata and finds the best one for a job, fully offline.",
+      bullets: [
+        "Search ranks resumes with TF-IDF + GloVe word embeddings and cosine similarity, so \"developer\" matches \"engineer\". No internet or API keys needed.",
+        "Native GUI in Rust; installers (.dmg, .exe, .deb, AppImage) built automatically by GitHub Actions on version tags.",
+        "Evolved from an earlier C++ CLI version that used cloud embeddings and ran in Docker on GCP.",
       ],
-      metric: { value: "C++17", label: "Language" },
-      metrics: [
-        { value: "C++17", label: "Built in" },
-        { value: "Cosine", label: "Similarity search" },
-        { value: "On-disk", label: "Persistence" },
-      ],
-      stack: [
-        "C++17",
-        "CMake",
-        "libcurl",
-        "nlohmann-json",
-        "Poppler",
-        "Hugging Face API",
-      ],
+      stack: ["Rust", "TF-IDF", "GloVe", "Cosine Similarity", "GitHub Actions"],
+      status: "Released",
       links: [
+        { kind: "github", label: "GitHub", href: "https://github.com/AryanKulkarni11042005/ResumeDB" },
         {
-          label: "Source",
+          kind: "download",
+          label: "Download app",
+          href: "https://github.com/AryanKulkarni11042005/ResumeDB/releases",
+        },
+        {
+          kind: "github",
+          label: "C++ version",
           href: "https://github.com/AryanKulkarni11042005/ResumeDB-with-CPP",
         },
       ],
-      terminal: [
-        { kind: "prompt", text: "./build/resumedb" },
-        { kind: "muted", text: "ResumeDB — semantic resume store" },
-        { kind: "out", text: "" },
-        { kind: "out", text: "  1. Insert Resume" },
-        { kind: "out", text: "  2. Search" },
-        { kind: "out", text: "  3. Exit" },
-        { kind: "out", text: "" },
-        { kind: "prompt", text: "1" },
-        { kind: "muted", text: "path> ~/Downloads/resume_backend_v3.pdf" },
-        { kind: "out", text: "extracting text ....... 3,412 chars" },
-        { kind: "out", text: "embedding (HF API) .... 384 dims" },
-        { kind: "accent", text: "stored  company=Fundora  role=Backend  v3" },
-        { kind: "out", text: "" },
-        { kind: "prompt", text: "2" },
-        { kind: "muted", text: "query> distributed systems and cloud work" },
-        { kind: "out", text: "" },
-        { kind: "accent", text: "  0.84  resume_backend_v3.pdf   Fundora / Backend" },
-        { kind: "out", text: "  0.71  resume_devops_v1.pdf     Generic / DevOps" },
-        { kind: "out", text: "  0.62  resume_ml_v2.pdf         TradeCast / ML" },
-        { kind: "out", text: "" },
-        { kind: "muted", text: "3 results in 12ms" },
+      visual: "vector-match",
+      featured: true,
+    },
+    {
+      slug: "startup-advisor-agent",
+      title: "Startup Advisor Agent",
+      subtitle: "Agentic RAG advisor for startups and deals",
+      tagline:
+        "An agentic AI advisor for startups and deals: retrieves from a curated knowledge corpus and reasons over it to give grounded advice.",
+      bullets: [
+        "Multi-step agent built with LangGraph + LangChain, using Gemini / Groq-hosted LLMs.",
+        "Retrieval over a curated corpus stored in Postgres + pgvector; Redis for caching/state; FastAPI backend.",
       ],
+      stack: ["LangGraph", "LangChain", "RAG", "pgvector", "PostgreSQL", "Redis", "FastAPI"],
+      status: "In Development",
+      links: [
+        {
+          kind: "github",
+          label: "GitHub",
+          href: "https://github.com/AryanKulkarni11042005/Deal-Advisor-Agent",
+        },
+      ],
+      visual: "agent-graph",
+    },
+    {
+      slug: "micrograd-cpp",
+      title: "MicroGrad C++",
+      subtitle: "Autograd engine from scratch",
+      tagline:
+        "A scalar autograd engine and neural-net library in modern C++, inspired by Karpathy's micrograd.",
+      bullets: [
+        "Value nodes connected with shared_ptr form a computation graph; backward pass uses topological sort and per-op _backward closures (chain rule).",
+        "Supports add, multiply, power, exp and tanh; builds Neuron → Layer → MLP on top.",
+        "Trains an MLP(3 → 4 → 4 → 1) with gradient descent: forward pass, zero-grad, backward, update.",
+      ],
+      stack: ["C++17/20", "Autograd", "Backpropagation", "Neural Networks"],
+      status: "Complete",
+      links: [
+        {
+          kind: "github",
+          label: "GitHub",
+          href: "https://github.com/AryanKulkarni11042005/micrograd-in-cpp",
+        },
+      ],
+      visual: "mlp-pass",
+    },
+    {
+      slug: "linear-regression-cpp",
+      title: "Linear Regression in C++",
+      subtitle: "From scratch, no libraries",
+      tagline:
+        "Linear regression trained with gradient descent on a hand-written C++ matrix library (no Eigen, no BLAS).",
+      bullets: [
+        "Implemented matrix multiply, transpose, MSE and the gradient (2/n)·Xᵀe from first principles.",
+        "Feature standardization raised the max stable learning rate from ~0.0084 to ~1.0 (≈120×) with the same final fit (MSE 0.098), then converted the weights back to original units.",
+      ],
+      stack: ["C++", "Gradient Descent", "Linear Algebra"],
+      status: "Complete",
+      links: [
+        {
+          kind: "github",
+          label: "GitHub",
+          href: "https://github.com/AryanKulkarni11042005/Linear-Regression-in-CPP",
+        },
+      ],
+      visual: "fit-line",
+    },
+    {
+      slug: "hallucination-detection",
+      title: "Hallucination Detection",
+      subtitle: "Evidence-grounded hallucination detection in LLMs",
+      tagline:
+        "A trustworthy AI system that checks LLM outputs against retrieved evidence instead of taking them at face value.",
+      bullets: [
+        "Extracts factual claims from LLM output and retrieves supporting evidence for each one.",
+        "Assigns a confidence score per claim, aimed at reducing hallucinations through evidence-grounded validation.",
+      ],
+      stack: ["Python", "LLMs", "Retrieval", "NLP"],
+      status: "In Progress",
+      links: [
+        {
+          kind: "github",
+          label: "GitHub",
+          href: "https://github.com/Siddharth-AIML/LLM-Hallucination-detection-system",
+        },
+      ],
+      visual: "evidence",
+      note: "Final-year team project.",
     },
   ],
   learning: [
@@ -168,20 +208,7 @@ export const profile = {
     "DevOps Practices",
     "AI Engineering",
   ],
-  skills: {
-    Languages: ["Python", "C++", "JavaScript", "SQL", "Java"],
-    Backend: ["Node.js", "Express.js", "FastAPI", "Flask", "REST APIs"],
-    Frontend: ["React", "Vite", "Tailwind CSS"],
-    Databases: ["PostgreSQL", "MongoDB"],
-    "Cloud & DevOps": ["Docker", "Azure", "CI/CD", "Nginx"],
-    "Machine Learning": [
-      "Scikit-Learn",
-      "CatBoost",
-      "XGBoost",
-      "Pandas",
-      "NumPy",
-    ],
-  },
+  skills: ["AI", "ML", "Deep Learning", "Python", "C++", "Rust"],
   contact: {
     email: "aryankulkarni1104@gmail.com",
     github: "https://github.com/AryanKulkarni11042005",

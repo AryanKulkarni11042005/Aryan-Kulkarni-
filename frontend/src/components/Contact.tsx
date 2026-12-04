@@ -127,7 +127,7 @@ export function Contact({ profile }: { profile: Profile }) {
                 <a
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="group flex items-baseline justify-between py-8 pr-6 transition-colors duration-300"
                 >
                   <span>
