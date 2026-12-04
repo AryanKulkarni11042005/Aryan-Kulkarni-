@@ -73,6 +73,20 @@ export const profile: Profile = {
   ],
   experience: [
     {
+      period: "March 2025 — September 2026",
+      company: "Vest-Fundora",
+      role: "Software Engineer (Founding Member)",
+      summary:
+        "Founding engineer on Fundora's platform, owning relational data modelling and backend services across the startup, investor, and onboarding modules.",
+      details: [
+        "Design and maintain PostgreSQL schemas, writing and optimising SQL across authentication, verification, and profile workflows.",
+        "Built the Pitch Deck Analyzer and AI Fundraising Coach — two AI tools integrating LLM workflows and data pipelines for automated pitch feedback and fundraising guidance.",
+        "Drove requirements gathering and end-to-end schema design for the Blogs feature, from data modelling through UI integration.",
+        "Built secure RESTful APIs across authentication, profile, and verification flows, working with cross-functional stakeholders to turn business requirements into data solutions.",
+      ],
+      stack: ["PostgreSQL", "SQL", "REST APIs", "LLM Workflows", "Git"],
+    },
+    {
       period: "2025",
       company: "Dreamventz",
       role: "Web Developer Intern",
