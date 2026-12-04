@@ -136,13 +136,9 @@ export const profile: Profile = {
           label: "GitHub",
           href: "https://github.com/AryanKulkarni11042005/Energy-Demand-Forecasting-Scalable-ML",
         },
-        {
-          kind: "live",
-          label: "Live demo",
-          href: "https://energy-demand-forecasting-scalable-ml.onrender.com",
-        },
       ],
       visual: "forecast-line",
+      note: "Live demo: deployment currently stopped to save hosting costs.",
       featured: true,
     },
     {
