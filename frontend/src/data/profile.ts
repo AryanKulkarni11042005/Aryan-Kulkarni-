@@ -75,7 +75,7 @@ export const profile: Profile = {
     {
       period: "March 2025 — September 2026",
       company: "Vest-Fundora",
-      role: "Software Engineer (Founding Member)",
+      role: "Software Engineer",
       summary:
         "Founding engineer on Fundora's platform, owning relational data modelling and backend services across the startup, investor, and onboarding modules.",
       details: [
